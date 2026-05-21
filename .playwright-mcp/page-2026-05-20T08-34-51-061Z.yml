@@ -1,0 +1,40 @@
+- generic [ref=e1]:
+  - button "Open Next.js Dev Tools" [ref=e23] [cursor=pointer]:
+    - img [ref=e24]
+  - alert [ref=e27]
+  - main [ref=e42]:
+    - generic [ref=e43]:
+      - heading "Dashboard" [level=1] [ref=e44]
+      - paragraph [ref=e45]:
+        - text: "This page proves three things: (1) the browser can fetch"
+        - code [ref=e46]: /api/v1/user
+        - text: via the BFF, (2) the access token is invisible to JavaScript, (3)
+        - code [ref=e47]: document.cookie
+        - text: never shows it.
+    - generic [ref=e48]:
+      - generic [ref=e49]:
+        - heading "GET /api/v1/user (proxied to backend by Next.js)" [level=2] [ref=e50]
+        - generic [ref=e51]: "{ \"id\": \"u_1\", \"email\": \"student@demo.dev\", \"userType\": \"student\", \"name\": \"Demo Student\" }"
+      - generic [ref=e52]:
+        - heading "Change role (PATCH /api/v1/user/type — syncs userRole cookie server-side)" [level=2] [ref=e53]
+        - generic [ref=e54]:
+          - button "student" [ref=e55]
+          - button "teacher" [ref=e56]
+          - button "training_center" [ref=e57]
+      - generic [ref=e58]:
+        - heading "What can JavaScript see?" [level=2] [ref=e59]
+        - paragraph [ref=e60]:
+          - text: Click below to dump
+          - code [ref=e61]: document.cookie
+          - text: and
+          - code [ref=e62]: localStorage
+          - text: . The access token won't appear in either — it's httpOnly.
+        - button "Inspect client-side storage" [active] [ref=e63]
+        - generic [ref=e65]:
+          - generic [ref=e66]:
+            - paragraph [ref=e67]: document.cookie
+            - generic [ref=e68]: (empty)
+          - generic [ref=e69]:
+            - paragraph [ref=e70]: localStorage
+            - generic [ref=e71]: (empty)
+      - button "Sign out" [ref=e64]

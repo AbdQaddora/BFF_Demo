@@ -1,0 +1,23 @@
+- generic [active] [ref=e1]:
+  - button "Open Next.js Dev Tools" [ref=e23] [cursor=pointer]:
+    - img [ref=e24]
+  - alert [ref=e27]
+  - main [ref=e28]:
+    - generic [ref=e29]:
+      - heading "Sign in" [level=1] [ref=e30]
+      - paragraph [ref=e31]:
+        - text: "Demo credentials:"
+        - code [ref=e32]: student@demo.dev
+        - text: /
+        - code [ref=e33]: demo1234
+    - generic [ref=e34]:
+      - generic [ref=e35]:
+        - text: Email
+        - textbox "Email" [ref=e36]: student@demo.dev
+      - generic [ref=e37]:
+        - text: Password
+        - textbox "Password" [ref=e38]: demo1234
+      - generic [ref=e39]:
+        - checkbox "Remember me (writes refreshToken cookie, 7d)" [ref=e40]
+        - text: Remember me (writes refreshToken cookie, 7d)
+      - button "Sign in" [ref=e41]

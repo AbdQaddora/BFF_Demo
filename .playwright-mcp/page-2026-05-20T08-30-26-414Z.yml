@@ -1,0 +1,22 @@
+- main [ref=e2]:
+  - generic [ref=e3]:
+    - paragraph [ref=e4]: Backend for Frontend demo
+    - heading "httpOnly tokens, no CORS, no race conditions" [level=1] [ref=e5]
+    - paragraph [ref=e6]:
+      - text: The browser only talks to same-origin
+      - code [ref=e7]: /api/v1/*
+      - text: . The Next.js server holds the access token in an httpOnly cookie and attaches
+      - code [ref=e8]: "Authorization: Bearer …"
+      - text: before forwarding to the upstream API.
+  - generic [ref=e9]:
+    - paragraph [ref=e10]: Current session
+    - paragraph [ref=e11]: "authToken cookie present (server-side check): no"
+  - navigation [ref=e12]:
+    - link "Go to login" [ref=e13] [cursor=pointer]:
+      - /url: /login
+    - link "Open dashboard" [ref=e14] [cursor=pointer]:
+      - /url: /dashboard
+  - paragraph [ref=e16]:
+    - text: See
+    - code [ref=e17]: BFF_AUTH_REPORT.md
+    - text: for the full write-up of the pattern shown here.
