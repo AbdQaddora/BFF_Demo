@@ -40,30 +40,7 @@ export async function forwardToBackend(
 
   // if the accessTOken is expired, send a refresh request to get a new one using the refresh token, then retry the original request
   if (upstream.status === 401) {
-    const refreshRes = await fetch(`${API_URL}/auth/refresh`, {
-      method: "POST",
-      headers,
-    });
-    if (refreshRes.ok) {
-      const data = await refreshRes.json();
-      if (data.token) {
-        // update the authToken cookie
-        const store = await cookies();
-        store.set("authToken", data.token, { httpOnly: true, path: "/" });
-        // retry the original request with the new token
-        headers["Authorization"] = `Bearer ${data.token}`;
-        const retryRes = await fetch(upstreamUrl, { ...init, headers });
-        const retryText = await retryRes.text();
-        return new NextResponse(retryText, {
-          status: retryRes.status,
-          headers: { "Content-Type": retryRes.headers.get("Content-Type") ?? "application/json" },
-        });
-      }
-    } else {
-      // if refresh also fails, clear the authToken cookie
-      const store = await cookies();
-      store.delete("authToken", { path: "/" });
-    }
+    // TODOL: implement token refresh logic here
   }
 
   return new NextResponse(text, {
